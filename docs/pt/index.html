@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-sdl — Diagramas de Processo ITU-T Z.100 SDL/GR em LaTeX e TikZ</title>
+  <meta name="description" content="Diagramas de processo ITU-T Z.100 SDL/GR (Specification and Description Language — Graphical Representation) com início, estado, entrada/saída de sinais, save, tarefa, decisão, chamada de procedimento, criação e parada em LaTeX e TikZ sobre modeltex-base (OMG DD 1.1).">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-sdl/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-sdl/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="Ícone modeltex-sdl">
+        <span>ModelTeX<span class="suffix">-sdl</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#quickref">Referência Rápida</a>
+        <a href="#references">Referências</a>
+        <a href="https://github.com/xexeo/ModelTeX-sdl">GitHub</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-sdl"></div>
+        <div class="badges">
+          <span class="badge">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge">OMG DD 1.1 · modeltex-base</span>
+          <span class="badge">ITU-T Z.100 · SDL/GR</span>
+          <span class="badge">pdfLaTeX e LuaLaTeX</span>
+        </div>
+        <h1>Diagramas de processo ITU-T Z.100 SDL/GR em LaTeX e TikZ</h1>
+        <p class="lead">Desenhe máquinas de estados finitos estendidas (EFSM) para protocolos e telecomunicações na notação gráfica normativa <strong>ITU-T Z.100 SDL/GR</strong> — Start, State, Input côncavo, Output convexo, Save, Task/Timer, Decision, Procedure Call, Create e Stop — sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-sdl">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura e Símbolos SDL/GR Planejados</h2>
+        <p class="sec-sub">Em implementação ativa segundo o padrão de programação literária da família ModelTeX (<code>modeltex-sdl.dtx</code>).</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Núcleo EFSM</span>
+            <h3>Start, State, Input, Output e Save</h3>
+            <p>Cápsula Start, retângulo arredondado State, Input côncavo em V, Output pentágono convexo e paralelogramo Save de adiamento de sinal.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Controle e Processos</span>
+            <h3>Task, Decision, Call, Create e Stop</h3>
+            <p>Caixas Task/Timer, losangos Decision com ramos rotulados, chamadas de procedimento com barras laterais, criação de processos, Stop e molduras.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">OMG DD 1.1</span>
+            <h3>Modo Monocromático e Verificação</h3>
+            <p>Construído sobre <code>modeltex-base</code> com personalização local/global, modo estritamente P&amp;B <code>[monochrome]</code> e testes em pdfLaTeX e LuaLaTeX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida (API Planejada)</h2>
+        <p class="sec-sub">Ambiente: <code>\begin{sdldiagram}[opções] ... \end{sdldiagram}</code>. A referência completa de comandos e os exemplos compilados serão publicados na <code>v0.1.0</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
+        <p class="sec-sub">Recomendações normativas ITU-T SDL-2010 e recursos da comunidade ligados ao <code>modeltex-sdl</code>.</p>
+        <ul>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.100" target="_blank" rel="noopener">Recomendação ITU-T Z.100 — Specification and Description Language (Overview of SDL-2010)</a></li>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.101" target="_blank" rel="noopener">Recomendação ITU-T Z.101 — Basic SDL-2010</a></li>
+          <li><a href="https://www.sdl-forum.org/" target="_blank" rel="noopener">SDL Forum Society — Recursos da Linguagem SDL</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
