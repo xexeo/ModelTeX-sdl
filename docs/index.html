@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>modeltex-sdl — ITU-T Z.100 SDL/GR Process Diagrams for LaTeX &amp; TikZ</title>
-  <meta name="description" content="ITU-T Z.100 SDL/GR (Specification and Description Language — Graphical Representation) process diagrams with start, state, signal input/output, save, task, decision, procedure call, create, and stop symbols for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
+  <meta name="description" content="ITU-T Z.100 / Z.101 SDL/GR (Specification and Description Language — Graphical Representation) process diagrams with start, state, signal input/output, save, task, decision, procedure call, create, and stop symbols for LaTeX and TikZ over modeltex-base (OMG DD 1.1).">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-sdl/">
   <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-sdl/pt/">
@@ -20,6 +20,7 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
         <a href="#quickref">Quick Reference</a>
         <a href="#references">References</a>
         <a href="https://github.com/xexeo/ModelTeX-sdl">GitHub</a>
@@ -37,16 +38,15 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-sdl logo"></div>
         <div class="badges">
-          <span class="badge">In development · v0.1.0-dev</span>
+          <span class="badge stable">v0.1.0 · ITU-T Z.100 SDL/GR</span>
           <span class="badge">OMG DD 1.1 · modeltex-base</span>
-          <span class="badge">ITU-T Z.100 · SDL/GR</span>
           <span class="badge">pdfLaTeX &amp; LuaLaTeX</span>
         </div>
         <h1>ITU-T Z.100 SDL/GR process diagrams in LaTeX &amp; TikZ</h1>
-        <p class="lead">Author Extended Finite State Machine (EFSM) protocol and telecom process diagrams in the normative <strong>ITU-T Z.100 SDL/GR</strong> graphical notation — Start, State, concave Input, convex Output, Save, Task/Timer, Decision, Procedure Call, Create, and Stop — over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <p class="lead">Author Extended Finite State Machine (EFSM) protocol and telecom process diagrams in the normative <strong>ITU-T Z.100 / Z.101 SDL/GR</strong> graphical notation — Start, State, concave Input, convex Output, Save, Task/Timer, Decision, Procedure Call, Create, and Stop — over <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-sdl">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (soon)</a>
+          <a class="btn btn-secondary" href="manual.pdf">Manual</a>
           <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
@@ -55,42 +55,86 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Planned Architecture &amp; SDL/GR Symbols</h2>
-        <p class="sec-sub">Currently in active implementation following the ModelTeX literate programming standard (<code>modeltex-sdl.dtx</code>).</p>
+        <h2 class="sec-title">Normative SDL/GR Coverage over OMG DD 1.1</h2>
+        <p class="sec-sub">Generated from a single 4-phase literate source (<code>modeltex-sdl.dtx</code>) with a 5-test dual-engine verification suite.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">EFSM Core</span>
             <h3>Start, State, Input, Output &amp; Save</h3>
-            <p>Capsule Start, rounded State, concave V-notch signal Input, convex pentagon signal Output, and parallelogram Save queue deferral.</p>
+            <p>Capsule <code>\SDLStart</code>, rounded <code>\SDLState</code> (with <code>*</code> and state lists), concave V-notch <code>\SDLInput</code>, convex pentagon <code>\SDLOutput</code>, and slanted parallelogram <code>\SDLSave</code>.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Control &amp; Process</span>
             <h3>Task, Decision, Call, Create &amp; Stop</h3>
-            <p>Action/timer Task boxes, labeled Decision diamonds, double-sidebar Procedure Calls, process Create requests, Stop crosses, and process frames.</p>
+            <p>Action/timer <code>\SDLTask</code>, guard <code>\SDLDecision</code> diamonds, double-sidebar <code>\SDLCall</code>, dashed-inset <code>\SDLCreate</code>, <code>\SDLStop</code> crosses, and <code>\SDLProcess</code> frames.</p>
           </article>
           <article class="card">
             <span class="pill-tag">OMG DD 1.1</span>
-            <h3>Print-Ready Monochrome &amp; Verification</h3>
-            <p>Built on <code>modeltex-base</code> with local/global styling, pure black-and-white <code>[monochrome]</code> output, and dual-engine tests.</p>
+            <h3>Routing, Monochrome &amp; Verification</h3>
+            <p><code>\SDLFlow</code> and <code>\SDLBranch</code> with <code>route=ortho</code>, white-pill labels, scoped <code>\ModelTeXSetStyle</code>, and strict B&amp;W <code>[monochrome]</code> output.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Quick Reference (Planned API)</h2>
-        <p class="sec-sub">Environment: <code>\begin{sdldiagram}[options] ... \end{sdldiagram}</code>. Final command reference and compiled examples will be published with <code>v0.1.0</code>.</p>
+        <h2 class="sec-title">Rendered ITU-T Z.100 SDL/GR Examples</h2>
+        <p class="sec-sub">Compiled directly from the standalone sources in <code>examples/</code> with <code>pdflatex</code> and rendered at 180 DPI.</p>
+        <div class="cards-2">
+          <article class="card">
+            <span class="pill-tag">Protocol EFSM · Process Frame</span>
+            <h3>TransportEndpoint: States, Timers, Save Deferral &amp; Timeout</h3>
+            <div class="fig"><img src="ex-protocol-efsm.png" alt="ITU-T Z.100 protocol EFSM diagram with concave Input, convex Output, Save parallelogram, Task timers, and SDLProcess frame"></div>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Procedures &amp; Dynamic Creation</span>
+            <h3>CallDispatcher: Decision, Call Sidebars, Create &amp; Stop Cross</h3>
+            <div class="fig"><img src="ex-procedure-create.png" alt="SDL/GR process diagram showing Decision diamond, double-sidebar Call, dashed-inset Create, and Stop X terminator"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome · Print-Ready</span>
+            <h3>Pure Black-and-White Mode (<code>\begin{sdldiagram}[monochrome]</code>)</h3>
+            <div class="fig"><img src="ex-monochrome.png" alt="Pure black-and-white monochrome ITU-T Z.100 SDL/GR diagram"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference &amp; Build</h2>
+        <p class="sec-sub">Wrap diagrams in <code>\begin{sdldiagram}[options] ... \end{sdldiagram}</code>. <a href="manual.pdf">Read the full manual</a> for all OMG DD 1.1 keys, ports, and tests.</p>
+        <pre><code>\usepackage{modeltex-sdl}
+
+\begin{sdldiagram}[kind=process,name=TransportEndpoint]
+  \SDLStart[at={(0,4.8)}]{start}{Start}
+  \SDLState[at={(0,3.0)}]{idle}{Idle}
+  \SDLInput[at={(-2.4,1.1)}]{creq}{ConnectReq}
+  \SDLSave[at={(2.4,1.1)}]{save}{DataPDU}
+  \SDLTask[at={(-2.4,-0.8)}]{tmr}{SET(T1, 5s)}
+  \SDLOutput[at={(-2.4,-2.6)}]{ack}{ConnAck}
+  \SDLProcess{proc}{TransportEndpoint}{start,idle,creq,save,tmr,ack}
+  \SDLFlow{start.s}{idle.n}{}
+  \SDLBranch{idle.s}{creq.n}{}
+  \SDLBranch{idle.s}{save.n}{}
+  \SDLFlow{creq.s}{tmr.n}{}
+  \SDLFlow{tmr.s}{ack.n}{}
+\end{sdldiagram}</code></pre>
+        <pre><code>latex modeltex-sdl.ins
+pdflatex -halt-on-error modeltex-sdl-tests.tex
+lualatex -halt-on-error modeltex-sdl-tests.tex
+lualatex -jobname=manual modeltex-sdl.dtx</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">References, Standards &amp; Tools</h2>
-        <p class="sec-sub">Normative ITU-T SDL-2010 recommendations and community resources referenced by <code>modeltex-sdl</code>.</p>
+        <p class="sec-sub">Normative ITU-T SDL-2010 recommendations and community resources referenced by <code>modeltex-sdl</code> (formal standards carry no DOIs).</p>
         <ul>
-          <li><a href="https://www.itu.int/rec/T-REC-Z.100" target="_blank" rel="noopener">ITU-T Recommendation Z.100 — Specification and Description Language (Overview of SDL-2010)</a></li>
-          <li><a href="https://www.itu.int/rec/T-REC-Z.101" target="_blank" rel="noopener">ITU-T Recommendation Z.101 — Basic SDL-2010</a></li>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.100" target="_blank" rel="noopener">ITU-T Recommendation Z.100 (06/2021) — Specification and Description Language (Overview of SDL-2010)</a></li>
+          <li><a href="https://www.itu.int/rec/T-REC-Z.101" target="_blank" rel="noopener">ITU-T Recommendation Z.101 (06/2021) — Basic SDL-2010</a></li>
           <li><a href="https://www.sdl-forum.org/" target="_blank" rel="noopener">SDL Forum Society — Specification and Description Language Resources</a></li>
           <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
         </ul>
